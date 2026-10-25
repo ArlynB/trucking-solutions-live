@@ -1,0 +1,14 @@
+.git
+node_modules
+dist
+__pycache__
+*.pyc
+*.zip
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.log
+.env
+.env.*
+.DS_Store
