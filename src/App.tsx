@@ -392,7 +392,7 @@ function removeTruck(rowKey: string) {
 }
   async function runOptimization() {
     setOptimizationError('');
-    if (blockingIssues.length) { setOptimizationError(`Myli's optimizer is blocked until ${blockingIssues.length} validation error(s) are resolved.`); return; }
+    if (blockingIssues.length) { setOptimizationError(`Optimization cannot proceed until ${blockingIssues.length} validation error(s) are resolved.`); return; }
     if (!validTruck) { setOptimizationError('Enter valid truck weight limits before optimizing.'); return; }
     setOptimizing(true);
     try {
@@ -413,7 +413,7 @@ function removeTruck(rowKey: string) {
       <aside className="sidebar"><div className="brand">🚛 TRUCKING SOLUTIONS</div><div className={`navitem ${screen === 'order' ? 'active' : ''}`}>01 · Order Intake</div><div className={`navitem ${screen === 'truck' ? 'active' : ''}`}>02 · Truck Setup</div><div className={`navitem ${screen === 'review' ? 'active' : ''}`}>03 · Load Review</div><div className={`navitem ${screen === 'packing' ? 'active' : ''}`}>04 · Packing List</div></aside>
       <main className="main"><header className="topbar">Outbound Shipments / New Load Plan</header>
       {screen === 'order' ? <div className="content">
-        <div className="eyebrow">STEP 01 OF 04 · VALIDATED DATA INTAKE</div><h1>Customer Order Intake</h1><p className="muted">Upload inventory and a customer ticket. Imported values remain editable, but Myli's optimizer stays blocked until every required check passes.</p>
+        <div className="eyebrow">STEP 01 OF 04 · VALIDATED DATA INTAKE</div><h1>Customer Order Intake</h1><p className="muted">Upload inventory and a customer purchase order. Imported values remain editable, but optimization cannot proceed until all required validation checks are satisfied.</p>
         <section className="card"><h2>Data Files</h2><div className="upload-grid">
           <div className="upload-box"><h3>Inventory Excel Sheet</h3><p className="muted">Each new file completely replaces the current inventory snapshot.</p><input aria-label="Upload inventory Excel sheet" type="file" accept=".xlsx,.xls" disabled={inventoryLoading} onChange={(e) => { void handleInventoryUpload(e.target.files?.[0]); e.currentTarget.value = ''; }} /><p className="file-status">{inventoryLoading ? 'Reading inventory…' : inventoryStatus}</p></div>
           <div className="upload-box"><h3>Customer Purchase Ticket</h3><p className="muted">PDF or Excel values auto-fill the fields below and remain editable.</p><input aria-label="Upload customer purchase ticket" type="file" accept=".pdf,.xlsx,.xls,.csv" disabled={ticketLoading} onChange={(e) => { void handleTicketUpload(e.target.files?.[0]); e.currentTarget.value = ''; }} /><p className="file-status">{ticketLoading ? 'Reading customer ticket…' : ticketStatus}</p></div>
@@ -537,7 +537,7 @@ function removeTruck(rowKey: string) {
   </p>
 </section>
 <section className="card"><h2>Truck Information</h2><div className="fields"><div><label>Truck / Trailer Type</label><select value={truckType} onChange={(e) => chooseTruck(e.target.value as TruckKey)}>{Object.entries(truckTypes).map(([key, truck]) => <option value={key} key={key}>{truck.label}</option>)}</select></div><div><label>Empty truck tare</label><input type="number" value={tareDraft} onChange={(e) => setTareDraft(e.target.value)} /></div><div><label>Cargo planning limit</label><input type="number" value={cargoDraft} onChange={(e) => setCargoDraft(e.target.value)} /></div></div></section><section className="card"><h2>Weight and Capacity Summary</h2><div className="summary"><div className="stat">Requested net<strong>{pounds(requestedNet)} lb</strong></div><div className="stat">Effective cargo ceiling<strong>{validTruck ? pounds(effectiveCargo) : '—'} lb</strong></div><div className="stat">Maximum planned gross<strong>{validTruck ? pounds(tare + effectiveCargo) : '—'} lb</strong></div></div>{validTruck && requestedNet > effectiveCargo && <p className="warning">The request exceeds this truck's cargo ceiling.</p>}</section>{optimizationError && <p className="warning">{optimizationError}</p>}<div className="actions"><button className="button secondary" onClick={() => setScreen('order')}>← Back to Order Intake</button><button className="button" onClick={runOptimization} disabled={!validTruck || optimizing || blockingIssues.length > 0}>
-  {optimizing ? 'Running Myli’s Optimizer…' : 'Run Optimization →'}
+  {optimizing ? 'Running  Optimization…' : 'Run Optimization →'}
 </button>
 <button className="button secondary" type="button" onClick={runMultiTruckOptimization} disabled={optimizing || blockingIssues.length > 0}>
   Run Multi-Truck Test →
