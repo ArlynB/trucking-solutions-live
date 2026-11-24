@@ -23,7 +23,9 @@ type SourceMaterial = {
   id: string;
   units: { id: string; net: number; tare: number }[];
 };
+type ContractInfo = { shipper: string; customerAddress: string; pocName: string; phoneNumber: string; companyAddress: string; contractTrailer: string };
 type Props = {
+  contractInfo: ContractInfo;
   result: Result;
   sourceMaterials: SourceMaterial[];
   purchaseOrder: string;
@@ -62,7 +64,7 @@ function category(method: string): string {
 }
 
 export default function MultiTruckPackingList({
-  result, sourceMaterials, purchaseOrder, shipTo, destination,
+  result, sourceMaterials, purchaseOrder, shipTo, destination, contractInfo,
   details, onDetailsChange, onBack, onEditOrder,
 }: Props) {
   const [selectedIndex, setSelectedIndex] = useState(() => Math.max(0, result.plans.findIndex((p) => p.rows.some((r) => r.selected.length > 0))));
@@ -183,6 +185,12 @@ export default function MultiTruckPackingList({
       <div className="packing-meta">
         <div><span className="packing-label">Ship To</span><div><strong>{shipTo || '—'}</strong></div></div>
         <div><span className="packing-label">Truck / Trailer</span><div><strong>{plan.truck.id} / {plan.truck.trailer}</strong></div></div>
+        <div><span className="packing-label">Customer Address</span><div><strong>{contractInfo.customerAddress || '—'}</strong></div></div>
+        <div><span className="packing-label">Shipper</span><div><strong>{contractInfo.shipper || '—'}</strong></div></div>
+        <div><span className="packing-label">Point of Contact</span><div><strong>{contractInfo.pocName || '—'}</strong></div></div>
+        <div><span className="packing-label">POC Phone</span><div><strong>{contractInfo.phoneNumber || '—'}</strong></div></div>
+        <div><span className="packing-label">Company Address</span><div><strong>{contractInfo.companyAddress || '—'}</strong></div></div>
+        <div><span className="packing-label">Contract Trailer #</span><div><strong>{contractInfo.contractTrailer || 'Not specified'}</strong></div></div>
         <div><span className="packing-label">Destination</span><div><strong>{destination || '—'}</strong></div></div>
         <div><span className="packing-label">PO #</span><div><strong>{purchaseOrder || '—'}</strong></div></div>
         <div><span className="packing-label">Date</span><div><strong>{details.date || '—'}</strong></div></div>
